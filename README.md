@@ -14,7 +14,8 @@ Most "AI in the SDLC" material mixes measured results, vendor claims and opinion
 
 ## What's inside
 
-- `index.html` — the framework as a single interactive page. No build step: open it in a browser.
+- `index.html` — the framework in English (default), a single interactive page. No build step: open it in a browser.
+- `uk.html` — the same page in Ukrainian. The EN / УКР switch is in the header.
 - `research/` — working research notes (2025–2026): team formation and harness, governance and metrics, startups and scale-ups, enterprises, maturity models, a summary of AWS AI-DLC, and the evidence on whether AI actually speeds up development.
 - `CLAUDE.md` — rules for working on the framework with Claude Code and how `index.html` is structured.
 
@@ -22,9 +23,7 @@ Most "AI in the SDLC" material mixes measured results, vendor claims and opinion
 
 The framework is organised into eight blocks: **1 Foundation · 2 Principles · 3 Roles · 4 Cycle · 5 Flow · 6 Quality · 7 Measurement · 8 Adoption**. All eight are complete.
 
-The earlier sections are still available while the restructure finishes: Model → Pipeline → Spec → Harness → Andon → Control → Metrics → Cadence → Adoption → Platform → Startup kit → Foundations. The **Platform** section is a worked example of a wave-by-wave platform build plan: its epics, proposed additions and a framework coverage table.
-
-> The framework content is currently written in Russian.
+The site is available in English and Ukrainian.
 
 ## Notes on the data
 
