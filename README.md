@@ -1,25 +1,31 @@
 # Agentic Delivery Framework
 
-Как команды поставляют софт с ИИ-агентами: модель, конвейер, спека, обвязка, Andon, контроль, метрики, ритм и внедрение по размеру компании.
+How engineering teams ship software with AI agents: the delivery model, pipeline, specs, harness, Andon (stop-the-line), quality control, metrics, cadence, and adoption sized to the company.
 
-## Что здесь
+Built with Claude Code on top of a 2025–2026 research review of vendor reports, analyst studies, engineering blogs and company case studies.
 
-- `index.html` — интерактивный документ на одной странице без сборки. Откройте файл в браузере.
-- `CLAUDE.md` — правила работы над фреймворком и устройство `index.html`.
-- `research/` — файлы с заметками ресерча (2025–2026): формирование и обвязка, управление и метрики, стартапы, крупные компании, модели зрелости, конспект AWS AI-DLC, данные о том, ускоряет ли ИИ разработку.
+## Why it exists
 
-## Как читать
+Most "AI in the SDLC" material mixes measured results, vendor claims and opinion, and presents all of it with the same confidence. This framework separates them. Every rule carries one of three labels:
 
-Фреймворк перестраивается по восьми блокам. Готовы новые вкладки «1 · Основа», «2 · Принципы», «3 · Роли», «4 · Цикл», «5 · Поток», «6 · Качество», «7 · Измерение» и «8 · Внедрение» — все восемь блоков готовы. Старые разделы пока остаются: Модель → Конвейер → Спека → Обвязка → Andon → Контроль → Метрики → Ритм → Внедрение → Платформа → Стартап-кит → Основания.
+- **Sourced** — backed by external data.
+- **Hypothesis** — a starting value; calibrate it on your own data.
+- **Our proposal** — a conclusion drawn from the research, not stated directly in any source.
 
-Раздел «Платформа» — пример плана постройки платформы по волнам: эпики плана, предлагаемые дополнения и таблица покрытия фреймворка.
+## What's inside
 
-Каждое правило помечено одним из трёх способов:
+- `index.html` — the framework as a single interactive page. No build step: open it in a browser.
+- `research/` — working research notes (2025–2026): team formation and harness, governance and metrics, startups and scale-ups, enterprises, maturity models, a summary of AWS AI-DLC, and the evidence on whether AI actually speeds up development.
+- `CLAUDE.md` — rules for working on the framework with Claude Code and how `index.html` is structured.
 
-- **есть источник** — подтверждено внешними данными;
-- **гипотеза** — стартовое значение, его нужно калибровать на своих данных;
-- **наше предложение** — вывод из ресерча, в источниках напрямую нет.
+## How to read it
 
-## Что стоит знать о данных
+The framework is organised into eight blocks: **1 Foundation · 2 Principles · 3 Roles · 4 Cycle · 5 Flow · 6 Quality · 7 Measurement · 8 Adoption**. All eight are complete.
 
-Часть источников читалась по выдержкам поиска, а не в оригинале. Цифры компаний — их собственные заявления без независимого аудита. Файлы в `research/` — рабочие заметки, а не вычитанные тексты.
+The earlier sections are still available while the restructure finishes: Model → Pipeline → Spec → Harness → Andon → Control → Metrics → Cadence → Adoption → Platform → Startup kit → Foundations. The **Platform** section is a worked example of a wave-by-wave platform build plan: its epics, proposed additions and a framework coverage table.
+
+> The framework content is currently written in Russian.
+
+## Notes on the data
+
+Some sources were read through search excerpts rather than in full. Company figures are their own claims, not independently audited. Files in `research/` are working notes, not edited texts.
