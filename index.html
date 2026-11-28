@@ -686,27 +686,27 @@ const SKIP=[
  ['Three agents “to try out”','Pick one and tune AGENTS.md for it.']
 ];
 const MUDA=[
- ['Overproduction','Agents opened 20 PRs in a day, the team can check 5','Review queue limit','rhythm:wip'],
- ['Waiting','A PR waits for a reviewer, an agent waits for a spec','Constraint metrics','metrics:review'],
- ['Handoffs','A requirement is retold from the tracker into a prompt and loses details','Spec as a file in the repository','spec:package'],
- ['Extra processing','Ten clarifying prompts instead of one failing test','Criteria tests before the run','spec:package'],
- ['Inventory','Large unmerged branches and stale specs','Small capabilities, spec buffer','metrics:buffer'],
- ['Extra motion','Manually copying logs and schemas into the prompt','Tools and context in the harness','harness:layers'],
- ['Defects','An agent error missed by a tired reviewer','AI review, risk classes, atrophy countermeasures','control:skills']
+ ['Overproduction','Agents opened 20 PRs in a day, the team can check 5','Review queue limit','fl:fl-pull'],
+ ['Waiting','A PR waits for a reviewer, an agent waits for a spec','Constraint metrics','ms:ms-m-review'],
+ ['Handoffs','A requirement is retold from the tracker into a prompt and loses details','Spec as a file in the repository','lc:lc-s2'],
+ ['Extra processing','Ten clarifying prompts instead of one failing test','Criteria tests before the run','qc:qc-tests'],
+ ['Inventory','Large unmerged branches and stale specs','Small capabilities, spec buffer','ms:ms-m-buffer'],
+ ['Extra motion','Manually copying logs and schemas into the prompt','Tools and context in the harness','lc:lc-harness'],
+ ['Defects','An agent error missed by a tired reviewer','AI review, risk classes, atrophy countermeasures','qc:qc-people']
 ];
 
 function renderBase(){
  const yes=[
-  ['Writes code and tests in its sandbox and opens a PR','Pipeline, station 2','conveyor:run'],
-  ['Checks work before the human: AI review','Pipeline, station 4','conveyor:aireview'],
-  ['Calculates priority and shows what data is missing','Spec, intake and priority','spec:intake'],
-  ['Proposes changes to rules and harness','Model, decision log','model:decisions']];
+  ['Writes code and tests in its sandbox and opens a PR','Cycle, stage 4','lc:lc-s4'],
+  ['Checks work before the human: AI review','Quality, check layers','qc:qc-layers'],
+  ['Calculates priority and shows what data is missing','Cycle, stage 1','lc:lc-s1'],
+  ['Proposes changes to rules and harness','Cycle, harness','lc:lc-harness']];
  const no=[
-  ['Does not choose what to do and does not change the plan','Spec, intake rules','spec:intake'],
-  ['Does not approve its own work','Model, principle 5','model:principles'],
-  ['Does not ship to production and has no access to it','Pipeline, station 6; Control','control:security'],
-  ['Does not change criteria tests or harness rules','Harness, rules','harness:rules'],
-  ['Does not invent source data','Spec, intake rules','spec:intake']];
+  ['Does not choose what to do and does not change the plan','Cycle, stage 1','lc:lc-s1'],
+  ['Does not approve its own work','Principle 7','pr:p7'],
+  ['Does not ship to production and has no access to it','Quality, security controls','qc:qc-sec'],
+  ['Does not change criteria tests or harness rules','Cycle, harness','lc:lc-harness'],
+  ['Does not invent source data','Cycle, stage 1','lc:lc-s1']];
  const li=(a,m)=>`<li><i>${m}</i><span>${a[0]}<small>${L(a[2],a[1])}</small></span></li>`;
  const terms=[
   ['Work',[['Why (value)','The business effect the work is done for.'],['What should change (outcome)','A change for users or the business and the criterion that shows it.'],['What we do (output)','Concrete work with acceptance criteria: capability, PR, release.'],['Capability','The smallest unit of work with a binary result: one contract, testable criteria, one agent pass.'],['Spec','The agent’s input package: intent, acceptance criteria, contract, criteria tests, risk class and task boundaries.'],['Verified','A capability that was merged and survived the observation window without rollback or incident.']]],
@@ -747,7 +747,7 @@ function renderBase(){
    <div class="card no"><b>The agent does not</b><ul>${no.map(a=>li(a,'✕')).join('')}</ul></div>
   </div>
   <div class="note">The same scheme is described in Google’s “The New SDLC With Vibe Coding” (2026, p. 25): the developer has their own zone where they set specs and constraints, review and approve, while agents work on the “shop floor”. ${X(GDOC,'Author’s overview')}</div>
-  <div class="note">Every change has a human owner who is accountable for it. Whoever assigned the task to the agent does not approve its result. ${L('model:principles','Principles in “Model”')}</div>
+  <div class="note">Every change has a human owner who is accountable for it. Whoever assigned the task to the agent does not approve its result. ${L('pr:p7','Principle 7')}</div>
  </section>
 
  <section class="blk" id="why">
@@ -759,7 +759,7 @@ function renderBase(){
    <div class="shrow"><span class="lbl">Verify it was built right<small>judgment and acceptance</small></span><div class="shtrack"><span class="hi" style="width:92%"></span></div><span class="tag hi">expensive · human</span></div>
    <p class="src">The diagram shows proportions, not measured shares.</p>
   </div>
-  <div class="strip three">${FACTS.map(f=>`<a class="tile" href="#evidence" data-t="evidence:facts"><b>${f[0]}</b><span>${f[1]}</span><span class="norm">${f[2]}</span></a>`).join('')}</div>
+  <div class="strip three">${FACTS.map(f=>`<a class="tile" href="#ms" data-t="ms:ms-levels"><b>${f[0]}</b><span>${f[1]}</span><span class="norm">${f[2]}</span></a>`).join('')}</div>
  </section>
 
  <section class="blk" id="chain">
@@ -783,13 +783,13 @@ function renderBase(){
   <div class="row"><h3>Boundaries</h3>${ev('our')}</div>
   <div class="scope"><span class="sl">What the framework covers</span>
    <div class="stages"><span class="stage h">Intake and priority</span><span class="sa">→</span><span class="stage h">Spec</span><span class="sa">→</span><span class="stage">Agent work</span><span class="sa">→</span><span class="stage">Checks</span><span class="sa">→</span><span class="stage h">Human judgment</span><span class="sa">→</span><span class="stage">Release</span><span class="sa">→</span><span class="stage">Verified</span></div>
-   <p class="src" style="margin-top:10px">Highlighted are the stages where a human decides. They are described in detail in ${L('conveyor','“Pipeline”')} and ${L('spec:intake','“Spec”')}.</p>
+   <p class="src" style="margin-top:10px">Highlighted are the stages where a human decides. They are described in detail in ${L('lc:lc-stages','block 4 “Cycle”')}.</p>
   </div>
   <div class="outside">
    <div class="card"><b>Product strategy</b><span class="muted">Where ideas come from. The framework starts at request intake.</span></div>
-   <div class="card"><b>Building the platform</b><span class="muted">Which services to build and in what order. An example plan is in the tab ${L('platform','“Platform”')}.</span></div>
-   <div class="card"><b>Choice of tools</b><span class="muted">Service names in the ${L('startup','“Startup kit”')} are examples, not a vendor recommendation.</span></div>
-   <div class="card"><b>Regulatory requirements</b><span class="muted">The framework says where audit is needed. Specific requirements are reconciled with compliance. ${L('control:provenance','Control')}</span></div>
+   <div class="card"><b>Building the platform</b><span class="muted">Which services to build and in what order. An example for a small team is in ${L('ad:ad-kit','block 8, “Startup kit”')}.</span></div>
+   <div class="card"><b>Choice of tools</b><span class="muted">Service names in the ${L('ad:ad-kit','“Startup kit”')} are examples, not a vendor recommendation.</span></div>
+   <div class="card"><b>Regulatory requirements</b><span class="muted">The framework says where audit is needed. Specific requirements are reconciled with compliance. ${L('qc:qc-prov','Control')}</span></div>
   </div>
  </section>
 
@@ -817,45 +817,45 @@ const GDOC='https://addyosmani.com/blog/new-sdlc-vibe-coding/';
 const PR9=[
  {t:'Value over volume',say:'We measure the change for the user and the business, not the number of PRs, lines or the percentage of AI code.',
   ag:'Volume became almost free. Volume counters lost their meaning and are easy to game.',
-  chk:[['metrics:verified','Verified Capabilities'],['metrics:cost','Cost per capability'],['base:chain','Why → What we do']],
+  chk:[['ms:ms-m-verified','Verified Capabilities'],['ms:ms-m-cost','Cost per capability'],['base:chain','Why → What we do']],
   src:['PMBOK 8: Focus on value','Seiden: Outcomes Over Output','Agile: working software is the measure of progress','DORA: user focus'],m:[1,1,1,1,0]},
  {t:'Criterion first, then code',say:'A task goes to the agent only with testable acceptance criteria and tests approved by a human.',
   ag:'The agent doesn’t fill gaps in requirements, it guesses them.',
-  chk:[['spec:package','Spec package'],['metrics:speccov','Spec test coverage']],
+  chk:[['lc:lc-s2','Spec package'],['ms:ms-m-speccov','Spec test coverage']],
   src:['PMBOK 8: Embed quality','Agile (XP): tests before code'],m:[1,0,1,0,1],
   g:['Write the tests and evals before generating the code. Together they are the contract with the AI.','p. 43']},
  {t:'Small batches',say:'One capability — one agent pass and a small PR.',
   ag:'An agent easily writes a lot of code at once. A large PR is hard to check, and review becomes the bottleneck.',
-  chk:[['spec:slice','Capability size'],['metrics:review','Human Review Time']],
+  chk:[['fl:fl-unit','Capability size'],['ms:ms-m-review','Human Review Time']],
   src:['Lean: single-piece flow','Agile: frequent delivery','DORA: small batches'],m:[0,1,1,1,0]},
  {t:'The bottleneck is verification, not generation',say:'The pace is set by human review capacity. When the review queue is full, new runs stop.',
   ag:'Generation got cheaper, verification didn’t. Without a limit agents bury people in work.',
-  chk:[['rhythm:wip','Review queue limit'],['metrics:review','Human Review Time']],
+  chk:[['fl:fl-pull','Review queue limit'],['ms:ms-m-review','Human Review Time']],
   src:['Lean and Kanban: work-in-progress limit','DORA: higher throughput together with instability'],m:[0,1,0,1,1],
   g:['Generation is solved. Verification, judgment, and direction are the new craft.','p. 48']},
  {t:'What’s mandatory lives in checks, not in text',say:'What must always hold is checked by tests, linters and hooks. An agent can skip an instruction.',
   ag:'A rules file for the agent is a recommendation. Only an automated check gives a guarantee.',
-  chk:[['harness:rules','Harness rules'],['conveyor:gates','Gates']],
+  chk:[['lc:lc-harness','Harness rules'],['lc:lc-gates','Gates']],
   src:['PMBOK 8: Embed quality','Lean: Jidoka and Poka-yoke','DevOps: automated checks'],m:[1,1,0,1,1],
   g:['Hooks are the place for things the agent should never forget but often does.','p. 28']},
  {t:'The level of control depends on risk',say:'Everything that goes to production is checked by a human. Risk determines how strict the spec is, how deep the check goes and how many reviewers there are.',
   ag:'The same agent writes both a prototype and a payment system. The rules for them must differ.',
-  chk:[['model:risk','Risk classes'],['startup:zones','Two code zones']],
+  chk:[['lc:lc-axes','Risk classes'],['ad:ad-kit','Two code zones']],
   src:['PMBOK 7: Tailoring, adapting the approach to context','PMBOK 8: Adopt a holistic view'],m:[1,0,0,0,1],
   g:['The right position on this spectrum depends on the stakes.','p. 14']},
  {t:'Accountability always rests with a human',say:'Every change has a human owner. The agent doesn’t approve or ship its own work. You assigned the task — you don’t approve it.',
   ag:'The agent is a tool. It can’t be accountable for the result.',
-  chk:[['base:rule','Main rule'],['control:security','Separation of duties']],
+  chk:[['base:rule','Main rule'],['qc:qc-sec','Separation of duties']],
   src:['PMBOK 8: Be an accountable leader','Separation of duties: banking practice, GitHub'],m:[1,0,0,0,1],
   g:['Humans set direction, agents do the implementation.','p. 46']},
  {t:'Stops and errors are data for improvement',say:'Every agent stop and every rejected PR turns into a fix to the spec, a rule or a check. No blame.',
   ag:'The agent will repeat the same mistake until the harness is fixed.',
-  chk:[['andon','Andon'],['rhythm:ceremonies','Trace retro']],
+  chk:[['fl:fl-stop','Agent stop'],['fl:fl-cadence','Trace retro']],
   src:['Lean: Andon and Kaizen','Agile: the team regularly reflects and adjusts','DevOps: blameless incident reviews'],m:[0,1,1,1,1],
   g:['Most agent failures, examined honestly, are configuration failures.','p. 31']},
  {t:'People stay stronger than the tool',say:'Debugging, architecture and review skills are trained deliberately. A reviewer who doesn’t understand the code isn’t checking it.',
   ag:'When the agent writes, people practice less and understand the code worse.',
-  chk:[['control:skills','Skill-atrophy countermeasures']],
+  chk:[['qc:qc-people','Skill-atrophy countermeasures']],
   src:['PMBOK 8: Build an empowered culture','Lean: respect for people','Anthropic experiment on skills'],m:[1,1,0,0,1],
   g:['Maintain your developer skills.','p. 44']}
 ];
@@ -901,49 +901,49 @@ const RL8=[
   now:'An agent will do almost any task it’s given, so the bottleneck becomes selection: what not to do. A prioritization agent gives a category, a score and confidence in the data. The product manager decides and is also accountable for the vision of the whole product.',
   yes:['Product vision and the outcome it exists for','The “take it or not” decision and the order: Now, Next, Validate, Park, Reject','Confirms the “why” and the change criterion at intake','Approves the trade-off on urgent inclusion: what gets pushed out','Checks whether what was shipped is being used'],
   no:['How to implement it and how it’s structured','Approving code changes','Harness rules and checks'],
-  lk:[['spec:intake','Intake and priority'],['base:chain','Why → What should change → What we do'],['pr:p1','Principle 1']]},
+  lk:[['lc:lc-s1','Intake and priority'],['base:chain','Why → What should change → What we do'],['pr:p1','Principle 1']]},
  {k:'spec',n:'Spec author',sub:'product manager or analyst',an:['Scrum: Product Owner','Kanban: Service Request Manager','analyst'],q:'What exactly should come out?',
   was:'Writes user stories. Details are clarified in conversation with the developer along the way.',
   now:'Where a human would ask, an agent often fills in the blanks itself (Google, p. 34). So everything needed is fixed before the run: a spec package with criteria and criteria tests. AI helps find edge cases a human missed (Google, p. 21).',
   yes:['Intent and acceptance criteria','Criteria tests: the agent doesn’t change them','Task labels used to compute the risk class; may raise the class','Accepting the result in a preview environment before merge'],
   no:['Priority and product vision','Architecture decisions','Implementation'],
-  lk:[['spec:package','Spec package'],['spec:session','Slicing session'],['pr:p2','Principle 2']]},
+  lk:[['lc:lc-s2','Spec package'],['fl:fl-unit','Slicing session'],['pr:p2','Principle 2']]},
  {k:'arch',n:'Project architect',sub:'a new separate role',an:['SAFe: System Architect','no such role in Scrum or Kanban'],q:'How is it structured overall?',
   was:'Sets the architecture at the start of a project. After that many decisions are made right in the code and never written down.',
   now:'An agent implements an architecture decision well once it’s made and described (Google, p. 22). Without a decision, the agent will make one itself, and that kind of error is the hardest to notice (Google, p. 34). So decisions are made before the agent runs, recorded in a log and turned into harness checks.',
   yes:['Decisions with long-term consequences: these aren’t given to the agent','Contract and capability boundaries in the spec package','Recording decisions in a log (ADR)','Architecture constraints the harness checks automatically, together with the harness owner','Changes that go beyond decisions made'],
   no:['What to build and in what order','Driving each task','Approving each change: that’s the reviewer'],
-  lk:[['spec:noagent','When not to give a task to the agent'],['model:decisions','Decision log'],['harness:matrix','Structural checks']]},
+  lk:[['lc:lc-s3','Stage 3: architecture'],['qc:qc-layers','Structural checks']]},
  {k:'task',n:'Task owner',sub:'engineer',an:['Scrum: Developers'],q:'Who gets the work, and how?',
   was:'Writes the code themselves.',
   now:'Assigns the task to the agent from the spec, picks the working mode, monitors progress and drives the change to Verified. Writes code themselves where the task isn’t given to an agent.',
   yes:['Assigning the task to the agent from the spec','Working mode: conductor or orchestrator','Progress and returns after review','The change through to Verified'],
   no:['Approving their own result','Decisions beyond the spec and the accepted architecture'],
-  lk:[['conveyor:run','Station 2: agent work'],['roles:rl-modes','Working modes'],['pr:p7','Principle 7']]},
+  lk:[['lc:lc-s4','Stage 4: agent work'],['roles:rl-modes','Working modes'],['pr:p7','Principle 7']]},
  {k:'rev',n:'Reviewer',sub:'senior engineer; two for R2',an:['Scrum: Developers','code review'],q:'Can we ship it?',
   was:'Reads every line: style, typos, logic.',
   now:'Style and common errors are caught by linters and AI review. The human judges what automation can’t: does the change solve the task, does it fit the accepted architecture, is it safe. Reads the spec and tests too. AI code needs no less attention than human code (Google, p. 44).',
   yes:['Intent, architectural fit, security','Spec and criteria tests as part of review','Merge approval; R2 needs two'],
   no:['A change they assigned to the agent themselves','Rewriting the task for the spec author'],
-  lk:[['conveyor:review','Station 5: human review'],['model:risk','Risk classes'],['pr:p4','Principle 4']]},
+  lk:[['qc:qc-review','Reviewer checklist'],['qc:qc-risk','Risk classes'],['pr:p4','Principle 4']]},
  {k:'flow',n:'Flow dispatcher',sub:'delivery manager',an:['Scrum Master','Kanban: Service Delivery Manager','Lean: team leader'],q:'Is the flow stuck?',
   was:'Facilitates meetings and removes blockers.',
   now:'Agents produce changes faster than people can check them. The dispatcher holds the review queue limit, responds to Andon stops on time and assigns an engineer to investigate. Like a team leader at Toyota: responds to the signal immediately instead of waiting for a meeting.',
   yes:['Review queue limit and buffer of ready specs','Andon response time and assignment to investigate','Stopping agent runs when the queue is full','Taking a task away from the agent if it’s being spun in circles with prompts'],
   no:['What to do and in what order','Code quality'],
-  lk:[['andon','Andon'],['pr:p3','Principle 3'],['pr:p8','Principle 8']]},
+  lk:[['fl:fl-stop','Agent stop'],['pr:p3','Principle 3'],['pr:p8','Principle 8']]},
  {k:'harness',n:'Harness owner',sub:'platform team',an:['platform team','Google: named engineers'],q:'What rules does the agent follow?',
   was:'Platform and CI/CD serve people.',
   now:'Everyone has the same model; the rules and checks around it make the difference. AGENTS.md, gates, sandboxes and check suites are maintained as code, each with a named owner (Google, p. 44).',
   yes:['AGENTS.md, rules and check suites','Gates, sandboxes, budgets','Andon thresholds, together with the dispatcher','Rule changes via the decision log'],
   no:['Product decisions','Reviewing individual changes'],
-  lk:[['harness','Harness'],['harness:rules','Harness rules'],['pr:p5','Principle 5']]},
+  lk:[['lc:lc-harness','Harness'],['ad:ad-kit','AGENTS.md template'],['pr:p5','Principle 5']]},
  {k:'risk',n:'Risk owner',sub:'compliance and security',an:['PMI: risk management','compliance','security'],q:'Where is extra rigor needed?',
   was:'After-the-fact audit, by sample.',
   now:'Sets boundaries in advance: which paths and tasks are R2, which tools agents may use, what goes into the audit trail. Mandatory in regulated companies.',
   yes:['Risk class rules','Audit trail: who decided what and what the agent did','Policy on allowed tools and access'],
   no:['Reviewing every change','Product priorities'],
-  lk:[['model:risk','Risk classes'],['control','Control'],['pr:p6','Principle 6']]}
+  lk:[['qc:qc-risk','Risk classes'],['qc:qc-lines','Three lines of control'],['pr:p6','Principle 6']]}
 ];
 
 const RACI=[
@@ -1009,7 +1009,7 @@ function renderRoles(){
    <div class="yn2"><div class="y"><span class="h">✓ Accountable for</span><ul>${r.yes.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="n"><span class="h">✕ Not accountable for</span><ul>${r.no.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
    <div class="links">${r.lk.map(c=>L(c[0],c[1])).join('')}</div>
   </article>`).join('')}</div>
-  <div class="note">Product manager and architect are separate roles in this block. The old roles table in the “Model” tab doesn’t have them: there the product manager is merged with the spec author, and architectural judgment is given to the reviewer. The reviewer still checks architectural fit, but the decisions themselves are now made by the architect.</div>
+  <div class="note">Product manager and architect are separate roles: the product manager isn’t merged with the spec author, and architectural judgment isn’t left to the reviewer. The reviewer still checks architectural fit, but the decisions themselves are now made by the architect.</div>
  </section>
 
  <section class="blk" id="rl-agent">
@@ -1031,7 +1031,7 @@ function renderRoles(){
   </tbody></table></div>
   <div class="evlegend"><span>${lt('A')} approves and is accountable</span><span>${lt('R')} does the work</span><span>${lt('C')} consulted before the decision</span><span>${lt('I')} informed of the decision</span></div>
   ${ul(['The risk class is computed automatically from repository paths and task labels. A human can only raise it.','For R2 two people approve the spec, and merge needs two reviewers, neither of whom assigned the task to the agent.','The harness stops the agent automatically on Andon thresholds. The dispatcher decides what to do next.'])}
-  <div class="links">${L('model:risk','Risk classes')}${L('andon','Andon')}${L('model:decisions','Decision log')}</div>
+  <div class="links">${L('lc:lc-axes','Risk classes')}${L('fl:fl-stop','Agent stop')}</div>
  </section>
 
  <section class="blk" id="rl-modes">
@@ -1041,7 +1041,7 @@ function renderRoles(){
    <div class="card stack"><b>Conductor</b><p>The human works with the agent in real time, sees every change and corrects right away.</p><p class="muted">When: complex logic, debugging, unfamiliar code.<br>Risk: the human becomes the bottleneck.</p><div class="gq"><i>«The AI is a powerful instrument, but the developer is actively directing every movement.»</i><span>p. 32</span></div></div>
    <div class="card stack"><b>Orchestrator</b><p>The human sets goals, hands them out to agents and checks the result. Agents work in the background and in parallel.</p><p class="muted">When: well-defined tasks — fixes, features following existing patterns, migrations, test generation.</p><div class="gq"><i>«They define goals, assign them to agents, and review results.»</i><span>p. 33</span></div></div>
   </div>
-  <div class="note">The link to risk classes is ours. R2: a human drives, the agent executes to the spec — closer to conductor. R0 and R1: the agent drives, the human judges the result — orchestrator. ${L('model:risk','Who drives the task in each class')}</div>
+  <div class="note">The link to risk classes is ours. R2: a human drives, the agent executes to the spec — closer to conductor. R0 and R1: the agent drives, the human judges the result — orchestrator. ${L('lc:lc-axes','Who drives the task in each class')}</div>
  </section>
 
  <section class="blk" id="rl-skills">
@@ -1059,7 +1059,7 @@ function renderRoles(){
   <div class="row"><h3>Who combines roles in teams of different sizes</h3>${ev('our')}</div>
   ${tbl(['Role','Startup','Scale-up','Large and regulated'],RLMIX)}
   <div class="never" style="margin-top:12px"><b>Never combined</b>${ul(['Task owner and reviewer of the same change. For R2 neither reviewer assigned the task.','For R2 a second person approves the spec.','A human changes harness rules. The agent only proposes them.','The agent holds no role.'])}</div>
-  <p class="src" style="margin-top:10px">Roles, not job titles: that’s how Kanban introduces them (${X('https://kanban.university/emerging-roles-in-kanban/','Kanban University')}). Team sizes — as in the tab ${L('adoption','“Adoption”')}.</p>
+  <p class="src" style="margin-top:10px">Roles, not job titles: that’s how Kanban introduces them (${X('https://kanban.university/emerging-roles-in-kanban/','Kanban University')}). Team sizes — as in ${L('ad:ad-size','block 8')}.</p>
  </section>
 
  <section class="blk">
@@ -1082,63 +1082,63 @@ const LC9=[
   au:'—',
   out:'Gate 1: accepted for work.',
   back:'The change criterion can’t be formulated — the task goes to Validate, Park or Reject.',
-  lk:[['spec:intake','Intake and priority']]},
+  lk:[['fl:fl-order','Queue ordering']]},
  {k:'s2',n:'Spec',ph:'b',c:'h',
   dec:['roles:rl-spec','Spec author; a second person for R2'],
   ag:'Asks clarifying questions and proposes edge cases. Doesn’t silently fill anything in.',
   au:'Checks that every criterion has an executable test.',
   out:'Gate 2: ready for work (DoR).',
   back:'An acceptance criterion can’t be formulated — the task is exploratory and isn’t given to the agent.',
-  lk:[['spec:package','Spec package'],['spec:slice','Capability size'],['spec:noagent','When not to give it to the agent']]},
+  lk:[['qc:qc-tests','Criteria tests'],['fl:fl-unit','Capability size']]},
  {k:'s3',n:'Architecture',ph:'b',c:'h',
   dec:['roles:rl-arch','Architect'],
   ag:'Analyzes the existing code and shows which places and accepted decisions the task touches.',
   au:'Structural checks of decisions already accepted.',
   out:'Gate 3: architecture agreed.',
   back:'A new decision with long-term consequences is needed — the architect makes it and records it in the log. Such a decision isn’t given to the agent.',
-  lk:[['model:decisions','Decision log'],['harness:matrix','Structural checks']]},
+  lk:[['qc:qc-layers','Structural checks']]},
  {k:'s4',n:'Agent work',ph:'c',c:'m',
   dec:['roles:rl-task','Task owner: assigns the task and picks the mode'],
   ag:'Writes code and tests in its sandbox, runs the tests itself and opens a PR.',
   au:'Sandbox, budgets and a stop condition: limits on steps, time and money.',
   out:'PR open, criteria tests green in the sandbox.',
   back:'A trigger fired — Andon, the task goes to a human.',
-  lk:[['conveyor:run','Station 2'],['andon:triggers','Andon triggers'],['roles:rl-modes','Working modes']]},
+  lk:[['fl:fl-stop','Agent stop'],['roles:rl-modes','Working modes']]},
  {k:'s5',n:'Checks',ph:'c',c:'a',
   dec:null,
   ag:'AI review: checks the change against the spec and looks for what tests don’t catch.',
   au:'Gates: types, linters, build, tests, vulnerabilities, dependencies.',
   out:'Gate 4: checks passed.',
   back:'The agent fixes it itself, no more than 2 CI rounds. Didn’t make it — Andon.',
-  lk:[['conveyor:gates','Station 3: gates'],['conveyor:aireview','Station 4: AI review']]},
+  lk:[['lc:lc-gates','Gates'],['qc:qc-layers','Five check layers']]},
  {k:'s6',n:'Human judgment',ph:'c',c:'h',
   dec:['roles:rl-rev','Reviewer; two for R2'],
   ag:'—',
   au:'—',
   out:'Gate 5: approved for merge.',
   back:'One return to the agent with comments. A second rejection — Andon.',
-  lk:[['conveyor:review','Station 5'],['model:risk','Risk classes']]},
+  lk:[['qc:qc-review','Reviewer checklist'],['qc:qc-risk','Risk classes']]},
  {k:'s7',n:'Release',ph:'d',c:'h',
-  dec:['conveyor:release','The person named in the Go/No-Go decision; two for R2'],
+  dec:['roles:rl-raci','The person named in the Go/No-Go decision; two for R2'],
   ag:'Doesn’t ship and has no production access.',
   au:'The pipeline ships behind a flag and gradually. If SLO thresholds are breached, it rolls back on its own and immediately alerts a human.',
   out:'The change is live for some users, the observation window has started.',
   back:'No-Go — back to build. Auto-rollback — investigation.',
-  lk:[['conveyor:release','Release and rollback'],['control:security','Controls']]},
+  lk:[['qc:qc-after','Post-release quality'],['qc:qc-sec','Controls']]},
  {k:'s8',n:'Observation',ph:'d',c:'a',
   dec:null,
   ag:'Helps find the cause of an incident. A human makes the changes.',
   au:'SLO and error monitoring, writing to the audit trail.',
   out:'Gate 7: Verified status — no rollback or incident during the observation window.',
   back:'A rollback or incident removes the status. Investigation at trace retro, the task goes back to intake.',
-  lk:[['metrics:verified','Verified Capabilities'],['control:provenance','Audit trail']]},
+  lk:[['ms:ms-m-verified','Verified Capabilities'],['qc:qc-prov','Audit trail']]},
  {k:'s9',n:'Maintenance and feedback',ph:'d',c:'h',
   dec:['roles:rl-pm','Product manager: what we take from feedback. Harness owner: which rule changes we accept'],
   ag:'Analyzes legacy, proposes refactorings and migrations, proposes new rules based on human fixes.',
   au:'Collects signals: incidents, errors, usage metrics.',
   out:'New requests to intake. Rule changes via the decision log.',
   back:'—',
-  lk:[['rhythm:ceremonies','Trace retro'],['model:decisions','Decision log']]}
+  lk:[['fl:fl-cadence','Trace retro'],['lc:lc-loops','Return loops']]}
 ];
 const LCPH={a:['Ideation','Ideation'],b:['Inception','Inception'],c:['Construction','Construction'],d:['Operation','Operation']};
 const LCG={1:'Accepted for work',2:'Ready for work (DoR)',3:'Architecture agreed',4:'Checks passed',5:'Approved for merge',6:'Go / No-Go',7:'Verified'};
@@ -1196,7 +1196,7 @@ function renderLc(){
   <div class="eyebrow">Block 4 of 8 · Lifecycle</div>
   <h2>One cycle for any product</h2>
   <p class="lead" style="margin-top:0">Nine stages in four phases and seven gates between them. The cycle is the same for a startup and a bank. Work type and risk class change how strict the gates are, not their order. Automation takes over more and more checks, but the decision on the result always stays with a human.</p>
-  <div class="links">${L('base:rule','Main rule')}${L('roles','Roles')}${L('conveyor','Pipeline: stations in detail')}</div>
+  <div class="links">${L('base:rule','Main rule')}${L('roles','Roles')}</div>
  </section>
 
  <section class="blk" id="lc-shift">
@@ -1253,7 +1253,7 @@ function renderLc(){
    <div class="card stack"><b>4. Observe</b><span class="muted">Review, release, operation</span><p>Hooks block dangerous actions, observability shows cost, latency and agent drift.</p></div>
   </div>
   <div class="gq" style="margin-top:10px"><i>«…this harness must be present in every phase where an AI agent operates.»</i><span>The New SDLC With Vibe Coding, pp. 29–30</span></div>
-  <div class="links" style="margin-top:8px">${L('harness','Harness')}${L('pr:p5','Principle 5')}</div>
+  <div class="links" style="margin-top:8px">${L('pr:p5','Principle 5')}</div>
  </section>
 
  <section class="blk" id="lc-axes">
@@ -1264,7 +1264,7 @@ function renderLc(){
   <h4 style="margin:16px 0 6px">Axis 2. Risk class</h4>
   ${tbl(['Gate',RC('R0'),RC('R1'),RC('R2')],LCRISK)}
   <div class="note">For R0 — a short single-person review. The main rule requires it: everything that goes to production is checked by a human.</div>
-  <div class="links">${L('model:risk','Risk classes')}${L('pr:p6','Principle 6')}</div>
+  <div class="links">${L('qc:qc-risk','Rigor by risk class')}${L('pr:p6','Principle 6')}</div>
  </section>
 
  <section class="blk" id="lc-std">
@@ -1398,14 +1398,14 @@ function renderFl(){
   <h4 style="margin:14px 0 6px">Signs it’s sliced too large</h4>
   ${ul(['The agent regularly hits Andon thresholds.','PR over 300–400 lines: that much can’t be reviewed carefully in one sitting (SmartBear, Cisco).','Reviewing one PR takes more than an hour.','You can’t formulate a single binary done criterion.'])}
   <p class="src">Small batches are a DORA and Lean practice. In AWS AI-DLC the same unit is called a unit of work.</p>
-  <div class="links">${L('spec:slice','Capability size')}${L('spec:session','Slicing session')}</div>
+  
  </section>
 
  <section class="blk" id="fl-pull">
   <div class="row"><h3>Pull system and limits</h3>${ev('src')}</div>
   <p class="muted">Work isn’t pushed forward but pulled: the next stage takes a task when it has room. That’s Kanban: work-in-progress limits per stage.</p>
   ${tbl(['Stage','Limit','What happens when exceeded',''],FLLIM.map(r=>[`<b>${r[0]}</b>`,r[1],r[2],ev(r[3])]))}
-  <p class="src" style="margin-top:8px">Where the numbers come from — see the section below. ${L('rhythm:wip','Queue calculator')}</p>
+  <p class="src" style="margin-top:8px">Where the numbers come from — see the section below. ${L('ms:ms-board','Queue calculator')}</p>
  </section>
 
  <section class="blk" id="fl-numbers">
@@ -1423,7 +1423,7 @@ function renderFl(){
   <div class="row"><h3>Queue ordering</h3>${ev('our')}</div>
   <p class="muted">Kanban’s three classes of service match the intake categories; we add a fourth. The class sets the handling method, not a score. The Unvalidated intake category doesn’t enter the flow: such a task gets validated first.</p>
   ${tbl(['Kanban class','Our category','What it is','How it moves in the flow'],FLCOS.map(r=>[`<span class="mono">${r[0]}</span>`,`<b>${r[1]}</b>`,r[2],r[3]]))}
-  <div class="links">${L('spec:intake','Intake and priority')}</div>
+  <div class="links">${L('lc:lc-s1','Intake and priority')}</div>
  </section>
 
  <section class="blk" id="fl-parallel">
@@ -1438,8 +1438,8 @@ function renderFl(){
   <div class="row"><h3>Stopping the agent is part of the flow</h3>${ev('src')}</div>
   <p class="muted">Like jidoka in Lean: defects don’t go further, the line stops. The harness stops the agent, not the developer: at that moment a person always feels the next prompt will fix everything.</p>
   <div class="cols">
-   <div class="card stack"><b>Hard triggers</b>${ul(['Loop: 3 identical actions in a row','2 CI rounds used up','Attempt to change criteria tests','Going outside task boundaries'])}<div class="links">${L('andon:triggers','Triggers')}</div></div>
-   <div class="card stack"><b>Calibrated thresholds</b>${ul(['Steps or time above the P95 of its task class','Token budget','Three prompts in a row on the same error','Regression in unrelated tests'])}<div class="links">${L('andon:calib','How to calibrate')}</div></div>
+   <div class="card stack"><b>Hard triggers</b>${ul(['Loop: 3 identical actions in a row','2 CI rounds used up','Attempt to change criteria tests','Going outside task boundaries'])}</div>
+   <div class="card stack"><b>Calibrated thresholds</b>${ul(['Steps or time above the P95 of its task class','Token budget','Three prompts in a row on the same error','Regression in unrelated tests'])}</div>
   </div>
   <h4 style="margin:14px 0 6px">After a stop: three outcomes</h4>
   <div class="cols3">
@@ -1448,7 +1448,7 @@ function renderFl(){
    <div class="card stack"><b>Fix the harness and rerun</b><p>The agent lacked a tool, a mock or a rule.</p></div>
   </div>
   <div class="gq" style="margin-top:10px"><i>«Most agent failures, examined honestly, are configuration failures.»</i><span>The New SDLC With Vibe Coding, p. 31</span></div>
-  <p class="src" style="margin-top:8px">The flow dispatcher responds to a stop immediately and assigns an engineer to investigate. A stop is data for fixing the spec or harness. AWS AI-DLC also has a stop condition with handoff to a human. ${L('pr:p8','Principle 8')} ${L('andon:playbooks','Playbooks')}</p>
+  <p class="src" style="margin-top:8px">The flow dispatcher responds to a stop immediately and assigns an engineer to investigate. A stop is data for fixing the spec or harness. AWS AI-DLC also has a stop condition with handoff to a human. ${L('pr:p8','Principle 8')} </p>
  </section>
 
  <section class="blk" id="fl-metrics">
@@ -1478,7 +1478,7 @@ function renderFl(){
    ['<b>Flow walk</b>','Every day','Flow dispatcher and team','Review queue, Andon stops, stuck tasks'],
    ['<b>Initiative finish</b>','Goal reached or time is up','Product manager and team','Close, cut scope or extend. What to turn into rules at trace retro']])}
   <p class="src" style="margin-top:10px">The product manager also adjusts requirements between reviews as Verified results come in. The weekly review is where this is done together with the team.</p>
-  <p class="src">Rationale: a time budget instead of an estimate — “appetite” from Shape Up (Basecamp). A meeting cadence instead of a sprint — the Kanban Method: replenishment and delivery review. Scrum.org advises against giving agents story points and against shortening the sprint because agents are fast. The “goal + weekly rhythm” combination is our decision. ${L('rhythm:daily','Flow walk')} ${L('rhythm:ceremonies','What happens to ceremonies')}</p>
+  <p class="src">Rationale: a time budget instead of an estimate — “appetite” from Shape Up (Basecamp). A meeting cadence instead of a sprint — the Kanban Method: replenishment and delivery review. Scrum.org advises against giving agents story points and against shortening the sprint because agents are fast. The “goal + weekly rhythm” combination is our decision. ${L('ms:ms-rhythm','Flow walk')} </p>
  </section>
 
  <section class="blk" id="fl-std">
@@ -1746,8 +1746,8 @@ g — how much review waiting grew</div>
   <div class="row"><h3>What follows from this</h3>${ev('our')}</div>
   <div class="cols">
    <div class="card stack"><b>The gain comes from restructuring the flow, not from the tool</b><p>Per Bain, assistants alone give +10–15% and restructuring the whole process gives +25–30%. That’s why the framework is about flow, gates and the bottleneck, not about choosing an agent.</p><div class="links">${L('fl','Flow')}${L('lc','Lifecycle')}</div></div>
-   <div class="card stack"><b>Measure the whole path</b><p>The number of PRs and lines always grows. Look at time from idea to production, rollback and incident rates, time in the review queue.</p><div class="links">${L('metrics','Metrics')}${L('pr:p1','Principle 1')}</div></div>
-   <div class="card stack"><b>Baseline first</b><p>Without a “before” measurement you can’t prove acceleration to yourself or to leadership. Capture time and stability before rolling out agents.</p><div class="links">${L('adoption','Adoption')}</div></div>
+   <div class="card stack"><b>Measure the whole path</b><p>The number of PRs and lines always grows. Look at time from idea to production, rollback and incident rates, time in the review queue.</p><div class="links">${L('ms:ms-tree','Metrics')}${L('pr:p1','Principle 1')}</div></div>
+   <div class="card stack"><b>Baseline first</b><p>Without a “before” measurement you can’t prove acceleration to yourself or to leadership. Capture time and stability before rolling out agents.</p><div class="links">${L('ad:ad-phases','Adoption')}</div></div>
    <div class="card stack"><b>AI is an amplifier</b><p>DORA 2025: AI amplifies both a team’s strengths and its weaknesses. Weak tests and review get worse with agents, not better.</p><div class="links">${L('pr:p4','Principle 4')}${L('pr:p5','Principle 5')}</div></div>
   </div>
  </section>
@@ -1865,7 +1865,7 @@ function renderQc(){
    <div class="card stack"><b>Result and path</b><p>We check not only the final code but also the agent’s path: which tools it called and whether it skipped checks. A smooth result without checks is more dangerous than a visible error.</p><div class="gq"><i>«…a fluent output that skipped its verification steps is a more dangerous failure than one with a visible error.»</i><span>p. 22</span></div></div>
    <div class="card stack"><b>Evals for the harness</b><p>The harness itself has a check suite: on reference tasks the agent must perform consistently. It’s run whenever the model, prompts or rules change. The bar is a check suite, not a lucky demo.</p><div class="gq"><i>«Set the bar at the eval, not the demo.»</i><span>p. 44</span></div></div>
   </div>
-  <div class="links" style="margin-top:8px">${L('spec:package','Spec package')}${L('pr:p2','Principle 2')}${L('roles:rl-harness','Harness owner')}</div>
+  <div class="links" style="margin-top:8px">${L('lc:lc-s2','Spec package')}${L('pr:p2','Principle 2')}${L('roles:rl-harness','Harness owner')}</div>
  </section>
 
  <section class="blk" id="qc-review">
@@ -1880,7 +1880,7 @@ function renderQc(){
   <div class="row"><h3>Rigor by risk class</h3>${ev('our')}</div>
   ${tbl(['Layer',RC('R0'),RC('R1'),RC('R2')],QCRISK.map(r=>[`<b>${r[0]}</b>`,r[1],r[2],r[3]]))}
   <div class="note">Everything that goes to production is checked by a human, in any class. The class changes the depth of the check, not whether it happens.</div>
-  <div class="links">${L('model:risk','Risk classes')}${L('lc:lc-axes','Two axes of rigor')}</div>
+  <div class="links">${L('lc:lc-axes','Two axes of rigor')}</div>
  </section>
 
  <section class="blk" id="qc-sec">
